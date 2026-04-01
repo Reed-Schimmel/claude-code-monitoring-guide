@@ -44,6 +44,18 @@ services:
     depends_on:
       - prometheus
 
+  # Helicone - LLM observability (full request/response logging)
+  helicone:
+    image: helicone/helicone-all-in-one:latest
+    container_name: helicone
+    ports:
+      - "3001:3000"   # Web UI (remapped from 3000 to avoid Grafana conflict)
+      - "8585:8585"   # Jawn API / LLM Proxy
+      - "9080:9080"   # MinIO S3
+    volumes:
+      - helicone_data:/data
+
 volumes:
   prometheus_data:
   grafana_data:
+  helicone_data:
